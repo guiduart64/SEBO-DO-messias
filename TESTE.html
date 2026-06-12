@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebo do Messias | Literatura Premium & Raridades</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        
+        :root {
+            --bg-main: #0F0A07;
+            --bg-card: #1A1410;
+            --primary: #7B1E1E;
+            --primary-hover: #9E2828;
+            --accent: #C9A227;
+            --accent-hover: #E5B932;
+            --text-light: #F5F0EA;
+            --text-muted: #A8A096;
+            --white: #FFFFFF;
+            
+            --font-title: 'Bebas Neue', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-elegant: 'Playfair Display', serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --header-height: 80px;
+        }
+
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Componentes*/
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--bg-main);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ==========================================================================
+           SPA arquitetura
+           ========================================================================== */
+        .app-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            padding: calc(var(--header-height) + 3rem) 0 5rem 0;
+            min-height: calc(100vh - 150px);
+        }
+
+        .app-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+          cabeçalho e navegação (quase feito)
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(15, 10, 7, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(201, 162, 39, 0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+       
+        .menu-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           menu de sessão
+           ========================================================================== */
+        #home {
+            padding-top: 0;
+        }
+
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(15, 10, 7, 0.8), rgba(15, 10, 7, 0.9)), 
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-title);
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 13fr);
+            gap: 2rem;
+            margin: -4rem auto 5rem auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 4px;
+            border-top: 3px solid var(--primary);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-top-color: var(--accent);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #4a1010 100%);
+            border-radius: 4px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .promo-text {
+            padding: 4rem;
+        }
+
+        .promo-text h2 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .promo-text p {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        .promo-img {
+            height: 100%;
+            min-height: 350px;
+            background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80') center center/cover;
+        }
+
+        /* ==========================================================================
+           CATÁLOGO (feito)
+           ========================================================================== */
+        .catalog-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(168, 160, 150, 0.3);
+            color: var(--text-muted);
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .book-card {
+            background-color: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            border-color: rgba(201, 162, 39, 0.2);
+        }
+
+        .book-img-container {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .book-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .book-card:hover .book-img-container img {
+            transform: scale(1.05);
+            opacity: 0.8;
+        }
+
+        .book-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            letter-spacing: 1px;
+            z-index: 5;
+            border-radius: 2px;
+        }
+
+        .book-tag.raro {
+            background-color: var(--accent);
+            color: var(--bg-main);
+        }
+
+        .book-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .book-author {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .book-title {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .book-desc  {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        }
+
+        .book-card .btn {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           SOBRE (feito)
+           ========================================================================== */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img-block {
+            position: relative;
+        }
+
+        .about-img-block img {
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -2rem;
+            right: -2rem;
+            background-color: var(--accent);
+            color: var(--bg-main);
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            border: 4px solid var(--bg-main);
+        }
+
+        .about-badge .since {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .about-badge .year {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-elegant);
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(168, 160, 150, 0.2);
+            padding-top: 2rem;
+        }
+
+        .stat-item h4 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+            color: var(--text-light);
+        }
+
+        /*COLEÇÕES RARAS*/
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .collection-item {
+            position: relative;
+            height: 450px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .collection-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .collection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(15, 10, 7, 0.95) 0%, rgba(15, 10, 7, 0.4) 60%, rgba(15, 10, 7, 0.1) 100%);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: var(--transition-smooth);
+        }
+
+        .collection-item:hover .collection-img {
+            transform: scale(1.08);
+        }
+
+        .collection-item:hover .collection-overlay {
+            background: linear-gradient(to top, rgba(15, 10, 7, 0.98) 0%, rgba(15, 10, 7, 0.6) 60%, rgba(15, 10, 7, 0.2) 100%);
+        }
+
+        .collection-overlay h3 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .collection-overlay p {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .collection-overlay .btn {
+            align-self: flex-start;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .collection-item:hover .collection-overlay .btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* COMPRA & TROCA */
+        .trade-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .trade-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .step-card {
+            background-color: var(--bg-card);
+            padding: 3rem 2rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.02);
+            position: relative;
+        }
+
+        .step-card .step-num {
+            position: absolute;
+            top: -1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3rem;
+            height: 3rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            border: 4px solid var(--bg-main);
+        }
+
+        .step-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .step-card h3 {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .trade-info-box {
+            background-color: rgba(201, 162, 39, 0.03);
+            border: 1px dashed var(--accent);
+            padding: 2.5rem;
+            border-radius: 4px;
+            margin-bottom: 3rem;
+        }
+
+        .trade-info-box p {
+            font-family: var(--font-elegant);
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        /* CONTATO SECTION */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-card {
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 4px;
+            border-bottom: 3px solid rgba(255,255,255,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card:hover {
+            border-bottom-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            white-space: pre-line;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 400px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .simulated-map {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(15, 10, 7, 0.65), rgba(15, 10, 7, 0.85)), 
+                        url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-marker {
+            color: var(--primary);
+            font-size: 3.5rem;
+            animation: bounce 2s infinite;
+            margin-bottom: 1rem;
+        }
+
+        .map-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem 2rem;
+            border-radius: 2px;
+            border: 1px solid var(--accent);
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .map-card h4 {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        .footer {
+            background-color: #080504;
+            padding: 5rem 0 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand h2 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            font-family: var(--font-elegant);
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 350px;
+        }
+
+        .footer-links h3, .footer-social h3 {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent);
+            color: var(--bg-main);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(168, 160, 150, 0.1);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 999;
+            transition: var(--transition-smooth);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            background-color: #20ba5a;
+        }
+
+        
+        @media (max-width: 992px) {
+            .section-title { font-size: 2.8rem; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .features-grid { grid-template-columns: 1fr; margin-top: 2rem; }
+            .promo-banner { grid-template-columns: 1fr; }
+            .promo-img { min-height: 250px; }
+            .about-split { grid-template-columns: 1fr; gap: 3rem; }
+            .about-img-block { max-width: 500px; margin: 0 auto; }
+            .collections-grid { grid-template-columns: 1fr; }
+            .trade-steps { grid-template-columns: 1fr; gap: 2.5rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: var(--header-height);
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - var(--header-height));
+                background-color: var(--bg-main);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: 0.4s ease;
+                border-top: 1px solid rgba(255,255,255,0.05);
+            }
+            .nav-menu.mobile-open { left: 0; }
+            .header .btn { display: none; }
+            .hero-cta { flex-direction: column; gap: 1rem; padding: 0 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#home" class="logo" onclick="navigateTo('home')">
+                SEBO DO <span>MESSIAS</span>
+            </a>
+            <nav class="nav-container">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#catalogo" class="nav-link" onclick="navigateTo('catalogo')">Catálogo</a></li>
+                    <li><a href="#sobre" class="nav-link" onclick="navigateTo('sobre')">Sobre</a></li>
+                    <li><a href="#colecoes" class="nav-link" onclick="navigateTo('colecoes')">Raridades</a></li>
+                    <li><a href="#troca" class="nav-link" onclick="navigateTo('troca')">Compra & Troca</a></li>
+                    <li><a href="#contato" class="nav-link" onclick="navigateTo('contato')">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="btn btn-outline" onclick="navigateTo('catalogo')">Explorar Acervo</button>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="app-section active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Histórias esquecidas ganham novas vidas.</h1>
+                        <p>Descubra edições raras, clássicos eternos e o aroma inconfundível do papel com história.</p>
+                        <div class="hero-cta">
+                            <button class="btn btn-primary" onclick="navigateTo('catalogo')">Ver Catálogo</button>
+                            <button class="btn btn-outline" onclick="navigateTo('troca')">Vender meus Livros</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-book-journal-whills"></i>
+                        <h3>Livros Raros & Colecionáveis</h3>
+                        <p>Primeiras edições, autografados e volumes esgotados protegidos pelo tempo.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-mug-saucer"></i>
+                        <h3>Ambiente Aconchegante</h3>
+                        <p>Um refúgio no coração da cidade com poltronas clássicas e café fresco moído na hora.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-handshake"></i>
+                        <h3>Compra, Venda & Troca</h3>
+                        <p>Avaliamos seu acervo pessoal com transparência e as melhores vantagens do mercado.</p>
+                    </div>
+                </div>
+
+                <div class="promo-banner">
+                    <div class="promo-text">
+                        <h2>Semana do Livro Antigo</h2>
+                        <p>Até 40% OFF em toda a seção de Filosofia e Literatura Clássica.</p>
+                        <button class="btn btn-outline" onclick="navigateTo('catalogo')">Aproveitar Ofertas</button>
+                    </div>
+                    <div class="promo-img"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogo" class="app-section">
+            <div class="container">
+                <h2 class="section-title">O Acervo</h2>
+                <p class="section-subtitle">Garimpe obras que atravessaram gerações</p>
+                
+                <div class="catalog-controls">
+                    <button class="filter-btn active" onclick="filterCatalog('todos', this)">Todos</button>
+                    <button class="filter-btn" onclick="filterCatalog('raro', this)">Raros</button>
+                    <button class="filter-btn" onclick="filterCatalog('clássico', this)">Clássicos</button>
+                    <button class="filter-btn" onclick="filterCatalog('filosofia', this)">Filosofia</button>
+                    <button class="filter-btn" onclick="filterCatalog('hq', this)">HQs & Arte</button>
+                </div>
+
+                <div class="catalog-grid" id="catalogGrid">
+                    </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="app-section">
+            <div class="container">
+                <h2 class="section-title">Nossa Jornada</h2>
+                <p class="section-subtitle">Cultivando o amor pela leitura física e duradoura</p>
+
+                <div class="about-split">
+                    <div class="about-img-block">
+                        <img src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=600&q=80" alt="Interior do Sebo do Messias">
+                        <div class="about-badge">
+                            <span class="since">Desde</span>
+                            <span class="year">1985</span>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <h3>Onde o tempo caminha mais devagar.</h3>
+                        <p>Fundado no coração pulsante da cidade, o Sebo do Messias nasceu de uma paixão obstinada por preservar as páginas que moldaram a humanidade. Mais do que comercializar páginas impressas, nós fazemos a curadoria de memórias.</p>
+                        <p>Cada ranhura nas capas de couro, cada dedicatória esquecida na contracapa conta uma história paralela à própria obra. Nosso espaço foi minuciosamente desenhado para ser um santuário para bibliófilos, colecionadores e mentes curiosas.</p>
+                        
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <h4>+50k</h4>
+                                <p>Títulos Fisicos</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>+10k</h4>
+                                <p>Leitores Atendidos</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>4.9</h4>
+                                <p>Avaliação Google</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="colecoes" class="app-section">
+            <div class="container">
+                <h2 class="section-title">Coleções Raras</h2>
+                <p class="section-subtitle">A elite do colecionismo literário e itens históricos</p>
+
+                <div class="collections-grid">
+                    <div class="collection-item">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80" class="collection-img" alt="Edições de Século XIX">
+                        <div class="collection-overlay">
+                            <h3>Século XIX & Anteriores</h3>
+                            <p>Encadernações originais em couro, detalhes dourados e preservação museológica.</p>
+                            <a href="https://wa.me/5511999999999?text=Gostaria%20de%20saber%20mais%20sobre%20as%20edicoes%20do%20Seculo%20XIX" target="_blank" class="btn btn-outline">Solicitar Catálogo PDF</a>
+                        </div>
+                    </div>
+                    <div class="collection-item">
+                        <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=800&q=80" class="collection-img" alt="Vinil Premium">
+                        <div class="collection-overlay">
+                            <h3>Vinil & Álbuns Históricos</h3>
+                            <p>Prensagens originais de época, raridades do Jazz, Rock Clássico e MPB.</p>
+                            <a href="https://wa.me/5511999999999?text=Tenho%20interesse%20nos%20discos%20de%20vinil%20raros" target="_blank" class="btn btn-outline">Ver Disponibilidade</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="troca" class="app-section">
+            <div class="container">
+                <h2 class="section-title">Desapegue e Renove</h2>
+                <p class="section-subtitle">Traga suas obras antigas para circular e ganhe novas leituras</p>
+
+                <div class="trade-container">
+                    <div class="trade-steps">
+                        <div class="step-card">
+                            <span class="step-num">1</span>
+                            <i class="fa-solid fa-boxes-packing"></i>
+                            <h3>Separe seu Acervo</h3>
+                            <p>Selecione os livros, HQs ou vinis que você já leu e gostaria de negociar.</p>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-num">2</span>
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            <h3>Avaliação Justa</h3>
+                            <p>Nossos especialistas analisam o estado físico, raridade e demanda mercadológica.</p>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-num">3</span>
+                            <i class="fa-solid fa-receipt"></i>
+                            <h3>Crédito ou Dinheiro</h3>
+                            <p>Escolha entre receber o valor em espécie ou obter bônus superiores para trocar na loja.</p>
+                        </div>
+                    </div>
+
+                    <div class="trade-info-box">
+                        <p><i class="fa-solid fa-circle-info" style="color: var(--accent); margin-right: 0.5rem;"></i> Possui grandes bibliotecas particulares ou coleções completas herdadas? Nós realizamos a visita residencial e avaliação no local.</p>
+                    </div>
+
+                    <a href="https://wa.me/5511999999999?text=Ola!%20Gostaria%20de%20agendar%20uma%20avaliacao%20de%20livros%20para%20venda." target="_blank" class="btn btn-primary">
+                        <i class="fa-brands fa-whatsapp" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Agendar Avaliação via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="app-section">
+            <div class="container">
+                <h2 class="section-title">Venha nos Visitar</h2>
+                <p class="section-subtitle">Um café quente e milhares de páginas esperam por você</p>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <h3>Endereço</h3>
+                        <p>Rua dos Livreiros Antigos, 452&#10;Bairro Literário — São Paulo / SP</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fa-solid fa-phone"></i>
+                        <h3>Telefone & WhatsApp</h3>
+                        <p>(11) 3255-8899&#10;(11) 99999-9999</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>Horários</h3>
+                        <p>Segunda a Sexta: 09h às 19h&#10;Sábados e Feriados: 10h às 16h</p>
+                    </div>
+                </div>
+
+                <div class="map-wrapper">
+                    <div class="simulated-map">
+                        <div class="map-marker"><i class="fa-solid fa-location-pin"></i></div>
+                        <div class="map-card">
+                            <h4>SEBO DO MESSIAS</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Estacionamento conveniado gratuito no local.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2>SEBO DO MESSIAS</h2>
+                    <p>"A leitura é uma conversa com os homens mais ilustres dos séculos passados." — René Descartes</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Atalhos Rápidos</h3>
+                    <ul>
+                        <li><a href="#home" onclick="navigateTo('home')">Início</a></li>
+                        <li><a href="#catalogo" onclick="navigateTo('catalogo')">Nosso Acervo</a></li>
+                        <li><a href="#sobre" onclick="navigateTo('sobre')">História</a></li>
+                        <li><a href="#troca" onclick="navigateTo('troca')">Negociar Livros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Conecte-se Conosco</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sebo do Messias S.A. Todos os direitos reservados. Desenvolvido com sofisticação clássica.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5511999999999?text=Ola!%20Gostaria%20de%20tirar%20uma%20duvida%20sobre%20um%20livro." class="whatsapp-float" target="_blank" aria-label="Contato direto pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        /* ==========================================================================
+           MOCK DATA (CATALOGO DE LIVROS)
+           ========================================================================== */
+         async function carregarLivros() {
+    const response = await fetch('listar_livros.php');
+    const dados = await response.json();
+
+    console.log(dados);
+
+    livrosBanco = dados.map(livro => ({
+        title: livro.titulo,
+        author: livro.autor,
+        desc: livro.descricao,
+        img: livro.imagem_url,
+        category: (livro.nome_categoria || 'classico').toLowerCase()
+    }));
+
+    console.log(livrosBanco);
+
+    renderCatalog(livrosBanco);
+}
+
+carregarLivros();
+        /* ==========================================================================
+           SPA ROUTING CONTROLLER
+           ========================================================================== */
+        function navigateTo(sectionId) {
+            // Localiza todas as seções mapeando e removendo o estado ativo
+            const sections = document.querySelectorAll('.app-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Ativa a seção solicitada
+            const targetSection = document.getElementById(sectionId);
+            if(targetSection) {
+                targetSection.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // Atualiza os estados visuais dos links de navegação superiores
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${sectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Fecha menu responsivo caso esteja aberto
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.remove('mobile-open');
+        }
+
+        /* ==========================================================================
+           CATALOG RENDERER & FILTERS (.MAP UTILIZATION)
+           ========================================================================== */
+        function renderCatalog(booksArray) {
+            const gridContainer = document.getElementById('catalogGrid');
+            
+            // Mapeia e transforma a coleção estruturada em strings HTML nativas
+            gridContainer.innerHTML = booksArray.map(book => `
+                <article class="book-card">
+                    <div class="book-img-container">
+                        <span class="book-tag ${book.category}">${book.category}</span>
+                        <img src="${book.img}" alt="${book.title}" loading="lazy">
+                    </div>
+                    <div class="book-info">
+                        <span class="book-author">${book.author}</span>
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-desc">${book.desc}</p>
+                        <button class="btn btn-outline" onclick="openBookDetails('${book.title}')">
+                            Ver Detalhes
+                        </button>
+                    </div>
+                </article>
+            `).join(''); // Elimina as vírgulas geradas pelo Array nativo
+        }
+
+        function filterCatalog(category, buttonElement) {
+            // Atualiza botões ativos de filtragem
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            buttonElement.classList.add('active');
+
+            // Aplica filtro funcional
+            if(category === 'todos') {
+                renderCatalog(BOOKS_DATABASE);
+            } else {
+                const filteredData = BOOKS_DATABASE.filter(book => book.category === category);
+                renderCatalog(filteredData);
+            }
+        }
+
+        function openBookDetails(title) {
+            // Simulação elegante de detalhamento integrando APIs de mensageria
+            const formattedMessage = encodeURIComponent(`Olá! Gostaria de consultar a disponibilidade e valores do livro: ${title}`);
+            window.open(`https://wa.me/5511999999999?text=${formattedMessage}`, '_blank');
+        }
+
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            // Executa renderização inicial do catálogo dinâmico
+            renderCatalog(BOOKS_DATABASE);
+
+            // Operação Mobile (Toggle)
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('mobile-open');
+            });
+
+            // Processamento do Hash de URL nativo para manter estados ao recarregar
+            const currentHash = window.location.hash.replace('#', '');
+            if(currentHash) {
+                navigateTo(currentHash);
+            }
+        });
+    </script>
+</body>
+</html>
